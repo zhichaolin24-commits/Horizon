@@ -7,7 +7,7 @@ title: Home
 
 <div id="lang-zh" class="lang-section" markdown="1">
 
-欢迎来到 [Horizon](https://github.com/thysrael/Horizon)，一个 AI 驱动的信息聚合系统。
+欢迎来到 [Horizon](https://github.com/zhichaolin24-commits/Horizon)。本站由 GitHub Actions 每日发布 AI、科技与财经简报。
 
 ## 文档
 
@@ -32,7 +32,7 @@ title: Home
 
 <div id="lang-en" class="lang-section" markdown="1">
 
-Welcome to [Horizon](https://github.com/thysrael/Horizon), an AI-driven information aggregation system.
+Welcome to [Horizon](https://github.com/zhichaolin24-commits/Horizon). This site publishes a daily AI, technology, and finance briefing from GitHub Actions.
 
 ## Documentation
 

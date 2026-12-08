@@ -1,0 +1,87 @@
+name: Daily Horizon Summary
+
+on:
+  schedule:
+    # GitHub schedules use UTC and may start later than this instant.
+    # 01:00 UTC is 09:00 Asia/Shanghai (CST, UTC+8, no daylight saving).
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+# Share the group with deploy-docs so two publishes cannot race.
+concurrency:
+  group: gh-pages-publish
+  cancel-in-progress: false
+
+jobs:
+  daily-summary:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Needed to publish the gh-pages branch
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Prepare GitHub Actions config
+        run: cp data/config.github.json data/config.json
+
+      - name: Restore digest history from gh-pages
+        run: |
+          set -euo pipefail
+          mkdir -p data/summaries
+          if git fetch --depth=1 origin gh-pages; then
+            if git cat-file -e origin/gh-pages:summaries >/dev/null 2>&1; then
+              git archive origin/gh-pages summaries | tar -x -C data
+              echo "Restored prior digests into data/summaries."
+            else
+              echo "gh-pages has no summaries/ yet."
+            fi
+          else
+            echo "gh-pages branch not found yet; starting without prior digests."
+          fi
+
+      - name: Run Horizon
+        env:
+          # Names must match data/config.github.json. Never commit secret values.
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LWN_KEY: ${{ secrets.LWN_KEY }}
+          HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
+          # Built-in Actions token for GitHub API rate limits, not a user-created secret.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run horizon --hours 24
+
+      - name: Persist digest history for the next run
+        run: |
+          set -euo pipefail
+          mkdir -p docs/summaries
+          shopt -s nullglob
+          files=(data/summaries/horizon-*.md)
+          if ((${#files[@]})); then
+            cp -f "${files[@]}" docs/summaries/
+          fi
+
+      - name: Set current date as environment variable
+        run: echo "DATE=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          keep_files: true  # Keep existing summaries on gh-pages branch
+          commit_message: "📝 Daily Summary: ${{ env.DATE }}"
+          publish_branch: gh-pages
+          enable_jekyll: true
