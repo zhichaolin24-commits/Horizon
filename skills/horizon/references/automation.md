@@ -36,9 +36,11 @@ of the user-facing transcript.
 
 ## GitHub Actions
 
-Read `.github/workflows/daily-summary.yml.disabled` and
-`.github/workflows/deploy-docs.yml`. The former is a disabled generation template;
-the latter deploys docs on pushes and does not itself generate news.
+Read `.github/workflows/daily-summary.yml` and
+`.github/workflows/deploy-docs.yml`. In this fork the daily workflow is enabled
+and publishes briefings to `gh-pages`. `deploy-docs.yml` deploys docs on pushes
+and does not itself generate news. Upstream keeps the generator disabled as
+`daily-summary.yml.disabled` until a deployment renames it.
 
 - Adapt the disabled template into an active `.yml` workflow for the user's
   repository. Configure its actual config file, secret names, extras, permissions,

@@ -26,6 +26,10 @@
         "threshold": 4.0,
         "topic_dedup": false
       },
+      "ai-creator": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
       "finance-news": {
         "threshold": 7.0,
         "topic_dedup": true
@@ -45,6 +49,7 @@
         "owner": "vllm-project",
         "repo": "vllm",
         "enabled": true,
+        "category": "llm-inference",
         "profile": "tech-news"
       },
       {
@@ -52,6 +57,7 @@
         "owner": "sgl-project",
         "repo": "sglang",
         "enabled": true,
+        "category": "llm-inference",
         "profile": "tech-news"
       },
       {
@@ -59,6 +65,31 @@
         "owner": "triton-lang",
         "repo": "triton",
         "enabled": true,
+        "category": "llm-inference",
+        "profile": "tech-news"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ggml-org",
+        "repo": "llama.cpp",
+        "enabled": true,
+        "category": "llm",
+        "profile": "tech-news"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ollama",
+        "repo": "ollama",
+        "enabled": true,
+        "category": "llm",
+        "profile": "tech-news"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "huggingface",
+        "repo": "transformers",
+        "enabled": true,
+        "category": "llm",
         "profile": "tech-news"
       }
     ],
@@ -74,13 +105,37 @@
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
-        "profile": "tech-news"
+        "profile": "ai-creator"
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "enabled": true,
+        "category": "llm",
+        "profile": "ai-creator",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Interconnects",
+        "url": "https://www.interconnects.ai/feed",
+        "enabled": true,
+        "category": "ai-analysis",
+        "profile": "ai-creator",
+        "content_extractor": "trafilatura"
       },
       {
         "name": "vLLM Blog",
         "url": "https://vllm.ai/blog/rss.xml",
         "enabled": true,
         "category": "llm-inference",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Lil'Log",
+        "url": "https://lilianweng.github.io/index.xml",
+        "enabled": true,
+        "category": "ai-research",
         "profile": "tech-blog",
         "content_extractor": "trafilatura"
       },
@@ -93,12 +148,64 @@
         "content_extractor": "trafilatura"
       },
       {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google AI Blog",
+        "url": "https://blog.google/technology/ai/rss/",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google DeepMind Blog",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "enabled": true,
+        "category": "ai-research",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "量子位",
+        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "新智元",
+        "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news"
+      },
+      {
         "name": "CNBC Finance",
         "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
         "enabled": true,
         "category": "finance",
         "profile": "finance-news",
         "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Bloomberg Markets",
+        "url": "https://feeds.bloomberg.com/markets/news.rss",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news"
+      },
+      {
+        "name": "华尔街见闻",
+        "url": "https://dedicated.wallstreetcn.com/rss.xml",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news"
       },
       {
         "name": "GitHub Trending - Daily",
@@ -167,6 +274,7 @@
     "profile_order": [
       "tech-news",
       "tech-blog",
+      "ai-creator",
       "finance-news"
     ],
     "category_groups": {},

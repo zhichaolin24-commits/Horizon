@@ -1,8 +1,8 @@
 theme: jekyll-theme-cayman
 title: Horizon Daily
-description: AI-curated daily digest of tech and research news
+description: Daily AI, technology, and finance briefing
 baseurl: "/Horizon" # the subpath of your site, e.g. /blog
-url: "https://thysrael.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://zhichaolin24-commits.github.io" # the base hostname & protocol for your site
 
 # Build settings
 markdown: kramdown
@@ -14,6 +14,7 @@ feed:
 exclude:
   - ".github"
   - "node_modules"
+  - "summaries"
 
 defaults:
   - scope:

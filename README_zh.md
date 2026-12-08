@@ -294,7 +294,7 @@ docker compose run --rm horizon [OPTIONS]
 
 ### 4. 自动化（可选）
 
-可使用 **GitHub Actions** 定时运行 Horizon。[每日工作流模板](.github/workflows/daily-summary.yml.disabled) 当前处于禁用状态；根据你的部署配置后，将文件重命名为 `daily-summary.yml` 即可启用。
+本仓库已启用 [每日工作流](.github/workflows/daily-summary.yml)，把简报发布到 GitHub Pages。首次配置 Secrets 与 Pages 见 [SETUP-ACTIONS.md](SETUP-ACTIONS.md)。
 
 ## 支持的信息源
 

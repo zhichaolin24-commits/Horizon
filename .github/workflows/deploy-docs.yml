@@ -6,6 +6,11 @@ on:
     paths: ['docs/**', 'skills/horizon/**', 'LICENSE', '.github/workflows/deploy-docs.yml']
   workflow_dispatch:
 
+# Share the group with the daily summary so two publishes cannot race.
+concurrency:
+  group: gh-pages-publish
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
